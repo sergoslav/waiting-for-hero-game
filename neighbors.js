@@ -39,7 +39,7 @@ function say(who,text) {
 }
 
 const atlas = new Image();
-atlas.src = 'people.png';
+atlas.src = 'people.webp';
 const cast = [document.querySelector('#sprite'), ...townsfolk.map(b => b.querySelector('canvas'))]
   .map(canvas => canvas.getContext('2d'));
 
@@ -51,7 +51,12 @@ const rows = [
   {top:935, height:314, centers:[172,474,786,1099]}
 ];
 
-function drawPerson(row,pose,lean=0) {
+// A canvas keeps its last frame. Only static poses can be reused.
+const lastPose = [];
+function drawPerson(row,pose,lean=0,breathing=false) {
+  const moving = lean !== 0 || breathing;
+  if (!moving && lastPose[row] === pose) return;
+  lastPose[row] = moving ? null : pose;
   const c = cast[row];
   const {top,height,centers} = rows[row];
   const start = [0,306,618,932][pose];
@@ -75,9 +80,10 @@ function drawCast(t) {
   const shift = gesture==='feet' && elapsed<2400 ? Math.sin(elapsed*Math.PI/1200)*0.035 : 0;
   const hat = gesture==='hat' && elapsed<1600;
   const pose = action===2 ? 2 : action===1 ? 1 : hat ? 3 : 0;
-  drawPerson(0,pose,shift);
   const breath = (t%4700)/1500;
-  if (breath<1 && action!==0) {
+  const breathing = breath<1 && action!==0;
+  drawPerson(0,pose,shift,breathing);
+  if (breathing) {
     const c = cast[0];
     c.fillStyle = 'rgba(255,255,255,'+0.48*Math.sin(Math.PI*breath)+')';
     for (let i=0;i<3;i++) {

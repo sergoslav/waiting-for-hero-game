@@ -164,7 +164,13 @@ function resize() {
 resize();
 window.addEventListener('resize',resize);
 const flakes = Array.from({length:220},()=>[Math.random(),Math.random(),1+Math.floor(Math.random()*3)]);
+// Keep the animation clock in real time, even on high-refresh displays.
+let lastFrame = -1;
 function frame(t) {
+  requestAnimationFrame(frame);
+  const tick = Math.round(t * 30 / 1000);
+  if (tick === lastFrame) return;
+  lastFrame = tick;
   update(t);
   drawCast(t);
   sky.clearRect(0,0,snow.width,snow.height);
@@ -172,6 +178,5 @@ function frame(t) {
   for (const [x,y,size] of flakes) {
     sky.fillRect(Math.floor(x*snow.width+14*Math.sin(t/1800+y*40)),Math.floor((y*snow.height+t*size/65)%snow.height),size,size);
   }
-  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

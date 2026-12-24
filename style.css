@@ -5,7 +5,7 @@ main{position:fixed;inset:0;overflow:hidden;isolation:isolate}
 #snow,main:after{position:absolute;inset:0;pointer-events:none}
 /* Keep the dial attached to the masonry as the square is cropped. */
 #world{position:absolute;z-index:-2;width:max(100vw,100vh * 1672 / 941);aspect-ratio:1672/941;
- left:50%;top:56%;transform:translate(-50%,-56%);background:url(square.png) center/100% 100%}
+ left:50%;top:56%;transform:translate(-50%,-56%);background:url(square.webp) center/100% 100%}
 #world img{position:absolute;width:4.7%;left:49.9%;top:24.6%;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 2px #160c35)}
 @media(min-aspect-ratio:5/2){#world{top:39%;transform:translate(-50%,-39%)}}
 main:after{content:"";background:linear-gradient(transparent 75%,#10133599);z-index:-1}
