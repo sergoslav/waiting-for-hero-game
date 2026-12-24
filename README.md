@@ -5,7 +5,7 @@
 
 На башне 23:55. У Феди есть задание, подарок и целая речь на случай, если герой всё-таки появится. Игроков онлайн — ноль.
 
-[Скачать игру в ZIP](https://github.com/sergoslav/waiting-for-hero-game/archive/refs/heads/main.zip) · [Управление](#управление) · [Как устроена игра](docs/development.md)
+**[Играть в браузере](https://sergoslav.github.io/waiting-for-hero-game/)** · [Скачать игру в ZIP](https://github.com/sergoslav/waiting-for-hero-game/archive/refs/heads/main.zip) · [Управление](#управление) · [Как устроена игра](docs/development.md)
 
 ![Заснеженная площадь. Федя ждёт героя у ёлки, Прохор куёт подкову, Дуня торгует мандаринами, а Глеб караулит ворота.](docs/preview.jpg)
 
