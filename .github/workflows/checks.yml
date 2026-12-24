@@ -1,0 +1,25 @@
+name: Game checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Check JavaScript syntax
+        run: |
+          node --check dialogues.js
+          node --check neighbors.js
+          node --check game.js
+      - name: Run tests
+        run: node --test

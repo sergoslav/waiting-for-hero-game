@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
+  <defs>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#fff5c3"/><stop offset=".35" stop-color="#e59842"/>
+      <stop offset=".75" stop-color="#8c462a"/><stop offset="1" stop-color="#ffc355"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff9cd"/><stop offset=".78" stop-color="#ffcf63"/>
+      <stop offset="1" stop-color="#ed8224"/>
+    </radialGradient>
+    <path id="tick" d="M-2-36h4v8h-4z"/>
+    <g id="quarter">
+      <use href="#tick"/><use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(60)"/>
+    </g>
+  </defs>
+  <circle r="47" fill="url(#brass)" stroke="#251632" stroke-width="5"/>
+  <circle r="39" fill="url(#light)" stroke="#522342" stroke-width="4"/>
+  <g fill="#321b31">
+    <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+    <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+    <path d="M-3 6V-24L0-33 3-24V6Z" transform="rotate(-30)"/>
+    <path d="M-4 5V-15L0-23 4-15V5Z" transform="rotate(-2.5)"/>
+    <circle r="6"/><circle r="2.5" fill="#ffb535"/>
+  </g>
+</svg>

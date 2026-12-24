@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>В ожидании героя · Симулятор NPC</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <div id="world"><img src="clock.svg" alt="На башенных часах 23:55"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <header>
+    <h1>Встретить героя</h1>
+    <div>Игроков онлайн <b>0</b></div>
+  </header>
+  <section aria-label="Соседи Феди">
+    <button class="neighbor smith" aria-label="Узнать задание кузнеца"><canvas width="320" height="320"></canvas></button>
+    <button class="neighbor seller" aria-label="Узнать задание торговки"><canvas width="320" height="320"></canvas></button>
+    <button class="neighbor guard" aria-label="Узнать задание стражника"><canvas width="320" height="320"></canvas></button>
+    <div id="chat" role="status" hidden></div>
+  </section>
+  <div id="actor">
+    <div id="mark">!</div>
+    <output hidden></output>
+    <canvas id="sprite" width="320" height="320" aria-label="Федя в шапке и варежках"></canvas>
+    <div id="name">Федя <span>NPC</span></div>
+  </div>
+  <nav aria-label="Действия">
+    <button><canvas></canvas>Репетировать<kbd>1</kbd></button>
+    <button><canvas></canvas>Помахать<kbd>2</kbd></button>
+    <button><canvas></canvas>Награда<kbd>3</kbd></button>
+  </nav>
+</main>
+<script src="dialogues.js"></script>
+<script src="neighbors.js"></script>
+<script src="game.js"></script>
+</html>
